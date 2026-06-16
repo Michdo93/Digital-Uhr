@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: black; color: white; font-family: sans-serif; 
+               display: flex; flex-direction: column; justify-content: center; 
+               align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        #time { font-size: 15vw; font-weight: bold; }
+        #date { font-size: 5vw; color: #888; }
+    </style>
+</head>
+<body>
+    <div id="time">00:00</div>
+    <div id="date">Montag, 1. Januar</div>
+    <script>
+        function update() {
+            const now = new Date();
+            document.getElementById('time').innerText = now.toLocaleTimeString('de-DE', {hour: '2-digit', minute:'2-digit'});
+            document.getElementById('date').innerText = now.toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long'});
+        }
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
